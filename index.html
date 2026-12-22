@@ -647,12 +647,12 @@ const setVer = (id, n, fr, en2) => {
   const e = document.getElementById(id); e.dataset.fr = 'Version ' + n + ' · ' + fr; e.dataset.en = 'Version ' + n + ' · ' + en2;
   e.textContent = en() ? e.dataset.en : e.dataset.fr;
 };
+// versions publiées : nouveau dépôt halo-releases, et l'ancien cyberdeck-releases pendant la transition
+const getRels = async () => { const out = []; let ok = false; for (const repo of ['halo-releases', 'cyberdeck-releases']) { try { const r = await fetch('https://api.github.com/repos/djoneb/' + repo + '/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } }); if (r.ok) { ok = true; out.push(...await r.json()); } } catch (e) {} } if (!ok) throw new Error('GitHub'); return out; };
 // numéro de la dernière version (le bouton passe toujours par telecharger/, qui redirige vers GitHub)
 (async () => {
   try {
-    const r = await fetch('https://api.github.com/repos/djoneb/cyberdeck-releases/releases?per_page=100');
-    if (!r.ok) return;
-    const all = await r.json();
+    const all = await getRels();
     const rel = all.filter(x => /^halo-\d+$/.test(x.tag_name) && !x.draft && !x.prerelease)
       .sort((a, b) => +b.tag_name.slice(5) - +a.tag_name.slice(5))[0];
     if (rel) setVer('ver', rel.tag_name.slice(5), 'Android 10 ou plus · fichier APK', 'Android 10 or later · APK file');

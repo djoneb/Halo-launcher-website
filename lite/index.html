@@ -20,16 +20,15 @@
   <img src="../icon.svg" alt="">
   <h1 style="font-weight:600;margin:16px 0 0">Téléchargement de Halo Lite…</h1>
   <p id="msg">Recherche de la dernière version.</p>
-  <p><a id="fallback" href="https://github.com/djoneb/cyberdeck-releases/releases">Le téléchargement ne démarre pas ? Toutes les versions sur GitHub</a></p>
+  <p><a id="fallback" href="https://github.com/djoneb/halo-releases/releases">Le téléchargement ne démarre pas ? Toutes les versions sur GitHub</a></p>
 </main>
 <script>
-// Redirige vers l'APK de la dernière version de Halo Lite publiée sur GitHub (dépôt public cyberdeck-releases, tags « halolite-N »).
+// Redirige vers l'APK de la dernière version de Halo Lite publiée sur GitHub (dépôts publics halo-releases puis cyberdeck-releases, tags « halolite-N »).
+const getRels = async () => { const out = []; let ok = false; for (const repo of ['halo-releases', 'cyberdeck-releases']) { try { const r = await fetch('https://api.github.com/repos/djoneb/' + repo + '/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } }); if (r.ok) { ok = true; out.push(...await r.json()); } } catch (e) {} } if (!ok) throw new Error('GitHub'); return out; };
 (async () => {
   const msg = document.getElementById('msg');
   try {
-    const r = await fetch('https://api.github.com/repos/djoneb/cyberdeck-releases/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } });
-    if (!r.ok) throw new Error(r.status);
-    const rel = (await r.json()).filter(x => /^halolite-\d+$/.test(x.tag_name) && !x.draft && !x.prerelease)
+    const rel = (await getRels()).filter(x => /^halolite-\d+$/.test(x.tag_name) && !x.draft && !x.prerelease)
       .sort((a, b) => +b.tag_name.slice(9) - +a.tag_name.slice(9))[0];
     const apk = rel && rel.assets.find(a => /\.apk$/i.test(a.name));
     if (!apk) throw new Error('aucune version');
