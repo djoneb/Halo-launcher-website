@@ -1,6 +1,6 @@
 # Halo Launcher — site de présentation
 
-Page de présentation et de téléchargement de Halo (launcher Android), servie par GitHub Pages depuis `main`.
+Page de présentation et de téléchargement de Halo (launcher Android), servie par GitHub Pages depuis `main` (workflow `pages.yml`), à l'adresse https://halolauncher.eu1z.com (fichier CNAME).
 Le code du launcher est dans le dépôt `djoneb/Halo-launcher-`. Réponses à l'utilisateur : en français.
 
 ## Fichiers
