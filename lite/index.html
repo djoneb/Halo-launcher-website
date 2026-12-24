@@ -23,6 +23,17 @@
   <p><a id="fallback" href="https://github.com/djoneb/halo-releases/releases">Le téléchargement ne démarre pas ? Toutes les versions sur GitHub</a></p>
 </main>
 <script>
+// Langue : celle choisie sur le site (localStorage « halo-lang »), sinon celle du téléphone.
+let L = null; try { L = localStorage.getItem('halo-lang'); } catch (e) {}
+if (L !== 'fr' && L !== 'en') L = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+const EN = L === 'en';
+if (EN) {
+  document.documentElement.lang = 'en';
+  document.title = 'Halo Lite · Download';
+  document.querySelector('h1').textContent = 'Downloading Halo Lite…';
+  document.getElementById('msg').textContent = 'Looking for the latest version.';
+  document.getElementById('fallback').textContent = 'Download not starting? All versions on GitHub';
+}
 // Redirige vers l'APK de la dernière version de Halo Lite publiée sur GitHub (dépôts publics halo-releases puis cyberdeck-releases, tags « halolite-N »).
 const getRels = async () => { const out = []; let ok = false; for (const repo of ['halo-releases', 'cyberdeck-releases']) { try { const r = await fetch('https://api.github.com/repos/djoneb/' + repo + '/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } }); if (r.ok) { ok = true; out.push(...await r.json()); } } catch (e) {} } if (!ok) throw new Error('GitHub'); return out; };
 (async () => {
@@ -32,10 +43,10 @@ const getRels = async () => { const out = []; let ok = false; for (const repo of
       .sort((a, b) => +b.tag_name.slice(9) - +a.tag_name.slice(9))[0];
     const apk = rel && rel.assets.find(a => /\.apk$/i.test(a.name));
     if (!apk) throw new Error('aucune version');
-    msg.textContent = 'Halo Lite ' + rel.tag_name.slice(9) + ' : le téléchargement va démarrer.';
+    msg.textContent = EN ? 'Halo Lite ' + rel.tag_name.slice(9) + ': your download is starting.' : 'Halo Lite ' + rel.tag_name.slice(9) + ' : le téléchargement va démarrer.';
     location.replace(apk.browser_download_url);
   } catch (e) {
-    msg.textContent = 'Impossible de trouver la dernière version automatiquement.';
+    msg.textContent = EN ? 'Could not find the latest version automatically.' : 'Impossible de trouver la dernière version automatiquement.';
     location.replace(document.getElementById('fallback').href);
   }
 })();
