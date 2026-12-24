@@ -7,6 +7,7 @@ Le code du launcher est dans le dépôt `djoneb/Halo-launcher-`. Réponses à l'
 - `index.html` : toute la page (CSS et JS inline) : îlot interactif, barre latérale, musique, fonctions, FAQ, Halo Lite.
   Français / anglais : chaque texte a sa version anglaise dans `data-en` ; choix gardé dans localStorage `halo-lang`.
   Le numéro de version est lu dans les Releases de `djoneb/halo-releases` et, pendant la transition, de l'ancien `djoneb/cyberdeck-releases` (tags `halo-N`, `halolite-N`, la plus grande gagne).
+- `confidentialite/` : politique de confidentialité de Halo (FR / EN, même choix de langue `halo-lang`), lien à donner dans la Play Console. À tenir à jour si Halo change ses autorisations ou ses accès à Internet.
 - `telecharger/` : redirige vers l'APK de la dernière version de Halo ; `lite/` : idem pour Halo Lite.
 - `og.jpg` : image d'aperçu des liens (1200×630), générée depuis `sources/og-image.html` (capture Playwright 1200×630).
   Après un changement d'image, changer `?v=` dans la balise og:image pour que les messageries la rechargent.
