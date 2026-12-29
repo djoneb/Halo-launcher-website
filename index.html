@@ -328,11 +328,9 @@
   .sp .scr { background: #130F20; }
   .sp-clock { position: absolute; top: 46px; left: 18px; color: #fff; } .sp-clock b { display: block; font-size: 44px; font-weight: 200; line-height: 1; } .sp-clock span { font-size: 11px; opacity: .8; }
   .sp-grid { position: absolute; left: 16px; right: 16px; bottom: 26px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px 12px; }
-  /* ton écran : vraies captures, la seconde apparaît par-dessus */
-  #pzs { background: #110E1C; }
-  #pzs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: opacity .6s ease; }
-  #pzs .pzb { opacity: 0; }
-  #pzs.open .pzb { opacity: 1; }
+  .feats.four { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  @media (max-width: 900px) { .feats.four { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; } }
+  @media (max-width: 560px) { .feats, .feats.four { gap: 10px; grid-template-columns: minmax(0,1fr); } .feats .feat { padding: 16px 18px; display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; align-items: center; } .feats .feat .ico { width: 32px; height: 32px; margin: 0; border-radius: 10px; } .feats .feat .ico svg { width: 18px; height: 18px; } .feats .feat h3 { margin: 0; } .feats .feat p { grid-column: 1 / -1; margin-top: 8px; font-size: 14px; } }
   /* barre latérale : vraies captures de Halo, la barre glisse depuis le bord */
   .sreal { position: relative; width: 100%; aspect-ratio: 896 / 2000; }
   .sreal img { position: absolute; display: block; height: auto; }
@@ -457,7 +455,6 @@
   .di .mini .pp svg { fill: #000; stroke: none; width: 16px; height: 16px; }
   @media (prefers-reduced-motion: reduce) { .pg, .b2, .ptop { transition: none; } .mini .disc { animation: none; } }
 
-  #pzpick { margin-top: 10px; }
   .pz .scr { transition: background .6s; }
   .pz .pin { position: absolute; inset: 0; padding: 46px 14px 12px; display: flex; flex-direction: column; gap: 10px; animation: fade .5s ease both; }
   .pz .pw { display: grid; gap: 8px; }
@@ -577,7 +574,6 @@
         <div class="pick reveal" id="pick" role="tablist" aria-label="États de l'îlot"></div>
         <ul class="pts reveal" style="margin-top:22px">
           <li data-en="Never over your status bar icons, nor over Android 16 and 17 chips.">Jamais par-dessus les icônes de la barre d'état, ni les puces d'Android 16 et 17.</li>
-          <li data-en="Small, medium or large, or set to the pixel in the island editor.">Petit, moyen ou grand, ou réglé au pixel près dans l'éditeur de l'îlot.</li>
           <li data-en="Several cards in the bubble: player, favourite contacts, shortcuts, weather and appointments.">Plusieurs cartes dans la bulle : lecteur, contacts favoris, raccourcis, météo et rendez-vous.</li>
           <li data-en="Two activities at once: a bubble each, or grouped.">Deux activités à la fois : une bulle chacune, ou regroupées.</li>
         </ul>
@@ -634,23 +630,19 @@
 
 
   <section class="block" id="perso">
-    <div class="wrap spot rev">
-      <div>
-        <span class="tag reveal" data-en="Its strong point">Son point fort</span>
-        <h2 class="reveal" data-en="Your screen, &lt;b&gt;and nobody else&#x27;s.&lt;/b&gt;">Ton écran, <b>et celui de personne d'autre.</b></h2>
-        <p class="sub reveal" data-en="Halo doesn&#x27;t impose a home screen: you build your own. Layout, look, island, features: almost everything can be chosen, moved or switched off. Two people using Halo will almost never have the same screen.">Halo n'impose pas d'écran d'accueil : tu construis le tien. Disposition, apparence, îlot, fonctions : presque tout se choisit, se déplace ou se coupe. Deux personnes qui utilisent Halo n'auront presque jamais le même écran.</p>
-        <ul class="pts reveal">
-          <li data-en="&lt;b&gt;Layout&lt;/b&gt;: grid, pages, dock, folders and widgets wherever you want."><b>Disposition</b> : grille, pages, dock, dossiers et widgets où tu veux.</li>
-          <li data-en="&lt;b&gt;Look&lt;/b&gt;: your colour, icon shape, frosted glass or relief, animated wallpapers."><b>Apparence</b> : ta couleur, la forme des icônes, verre givré ou relief, fonds animés.</li>
-          <li data-en="&lt;b&gt;Island&lt;/b&gt;: its size, its cards, its priorities, one bubble or several."><b>Îlot</b> : sa taille, ses cartes, ses priorités, une bulle ou plusieurs.</li>
-          <li data-en="&lt;b&gt;Features&lt;/b&gt;: each one turns on or off. Keep only what you use."><b>Fonctions</b> : chacune s'active ou se coupe. Garde seulement ce qui te sert.</li>
-        </ul>
-        <p class="small reveal" data-en="Six ways to use it, on a real Halo. Pick one:">Six façons de l'utiliser, sur un vrai Halo. Choisis-en une :</p>
-        <div class="pick reveal" id="pzpick" role="tablist" aria-label="Exemples d'écrans"></div>
-      </div>
-      <div class="show reveal">
-        <div class="phone sp pz" id="pz"><div class="scr" id="pzs"></div></div>
-        <p class="cap pzc" id="pzc" aria-live="polite"></p>
+    <div class="wrap">
+      <span class="tag reveal" data-en="Its strong point">Son point fort</span>
+      <h2 class="reveal" data-en="Your screen, &lt;b&gt;and nobody else&#x27;s.&lt;/b&gt;">Ton écran, <b>et celui de personne d'autre.</b></h2>
+      <p class="sub reveal" data-en="Halo doesn&#x27;t impose a home screen: you build your own. Layout, look, island, features: almost everything can be chosen, moved or switched off. Two people using Halo will almost never have the same screen.">Halo n'impose pas d'écran d'accueil : tu construis le tien. Disposition, apparence, îlot, fonctions : presque tout se choisit, se déplace ou se coupe. Deux personnes qui utilisent Halo n'auront presque jamais le même écran.</p>
+      <div class="feats four">
+        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
+          <h3 data-en="Layout">Disposition</h3><p data-en="Grid, pages, dock, folders and widgets wherever you want.">Grille, pages, dock, dossiers et widgets où tu veux.</p></div>
+        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4.5 4H15a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg></div>
+          <h3 data-en="Look">Apparence</h3><p data-en="Your colour, icon shape, frosted glass or relief, animated wallpapers.">Ta couleur, la forme des icônes, verre givré ou relief, fonds animés.</p></div>
+        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="16" cy="12" r="1.5"/></svg></div>
+          <h3 data-en="Island">Îlot</h3><p data-en="Its priorities: you choose what comes first, and what stays out of sight.">Ses priorités : tu choisis ce qui passe devant, et ce qui reste discret.</p></div>
+        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></svg></div>
+          <h3 data-en="Features">Fonctions</h3><p data-en="Each one turns on or off. Keep only what you use.">Chacune s'active ou se coupe. Garde seulement ce qui te sert.</p></div>
       </div>
     </div>
   </section>
@@ -664,7 +656,7 @@
           <li data-en="On the left, on the camera or on the right.">À gauche, sur la caméra ou à droite.</li>
           <li data-en="Small, medium or large.">Petit, moyen ou grand.</li>
           <li data-en="A bright or soft glow, or none at all.">Un halo vif, doux, ou pas de halo du tout.</li>
-          <li data-en="The bubble opens under the island, or the island becomes the bubble.">La bulle s'ouvre sous l'îlot, ou l'îlot devient lui-même la bulle.</li>
+          <li data-en="The bubble opens under the island, or in its place.">La bulle s'ouvre sous l'îlot, ou à sa place.</li>
         </ul>
       </div>
       <div class="show reveal">
@@ -678,30 +670,18 @@
       <h2 class="reveal" data-en="Everything you need, &lt;b&gt;nothing more.&lt;/b&gt;">Tout ce qu'il faut, <b>rien de plus.</b></h2>
       <p class="sub reveal" data-en="Every feature is there when you need it, and steps aside the rest of the time.">Chaque fonction est là quand tu en as besoin, et s'efface le reste du temps.</p>
       <div class="feats">
-        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div>
-          <h3 data-en="Frosted glass">Verre givré</h3><p data-en="Drawer, folders, widgets and volume in blurred glass, with a soft touch of your colour.">Tiroir, dossiers, widgets et volume en verre flou, avec une touche douce de ta couleur.</p></div>
         <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
           <h3 data-en="Control centre">Centre de contrôle</h3><p data-en="Connections, music, brightness, volume, flashlight, arranged freely, with your own shortcuts.">Connexions, musique, luminosité, volume, lampe torche, à organiser librement, avec tes propres raccourcis.</p></div>
-        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M12 5V3M5.6 6.6 4.2 5.2M18.4 6.6l1.4-1.4"/><path d="M3 16h18M6 20h12"/></svg></div>
-          <h3 data-en="Today&#x27;s weather">Météo du jour</h3><p data-en="A line under the date (“take your umbrella around 2 pm”) and a detailed weather page.">Une phrase sous la date (« prends ton parapluie vers 14h ») et une page météo détaillée.</p></div>
-        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/><circle cx="18" cy="16" r="3"/></svg></div>
-          <h3 data-en="One-handed gestures">Gestes à une main</h3><p data-en="Everything follows your finger. Swipe down at the bottom of the screen: the home screen comes within thumb&#x27;s reach.">Tout suit ton doigt. Glisse vers le bas en bas de l'écran : l'accueil descend à portée du pouce.</p></div>
-        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3 data-en="Profiles and focus">Profils et concentration</h3><p data-en="Work, home, evening: a page, a colour and apps set aside. In focus mode, distractions stay silent.">Travail, maison, soirée : une page, une couleur et des applis mises de côté. En mode concentration, les distractions se taisent.</p></div>
         <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
           <h3 data-en="Search that acts">Recherche qui agit</h3><p data-en="Apps, contacts, files and maths. Type “timer 10 min” or “flash”: done.">Applis, contacts, fichiers et calculs. Tape « minuteur 10 min » ou « lampe » : c'est fait.</p></div>
-        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h6M4 18h12"/><circle cx="17" cy="6" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg></div>
-          <h3 data-en="Redesigned settings">Réglages repensés</h3><p data-en="Full-screen pages with a live preview, quick choices and predictive back. Every option can be searched.">Des pages plein écran avec un aperçu en direct, des choix rapides et le retour prédictif. Chaque option se retrouve dans la recherche.</p></div>
+        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3 data-en="Profiles and focus">Profils et concentration</h3><p data-en="Work, home, evening: a page, a colour and apps set aside. In focus mode, distractions stay silent.">Travail, maison, soirée : une page, une couleur et des applis mises de côté. En mode concentration, les distractions se taisent.</p></div>
+        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h3 data-en="One-handed gestures">Gestes à une main</h3><p data-en="Everything follows your finger. Swipe down at the bottom of the screen: the home screen comes within thumb&#x27;s reach.">Tout suit ton doigt. Glisse vers le bas en bas de l'écran : l'accueil descend à portée du pouce.</p></div>
         <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div>
           <h3 data-en="Automatic backup">Sauvegarde automatique</h3><p data-en="Once a week, your setup is saved in a file. On a new phone, a QR code is enough.">Une fois par semaine, ta configuration est enregistrée dans un fichier. Sur un nouveau téléphone, un QR code suffit.</p></div>
         <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
           <h3 data-en="Light on the battery">Doux pour la batterie</h3><p data-en="Animations pause when the screen is off, and the weather only checks your location every 3 hours.">Les animations se mettent en pause écran éteint, et la météo ne vérifie ta position que toutes les 3 heures.</p></div>
-        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div>
-          <h3 data-en="Volume in the halo">Volume dans le halo</h3><p data-en="The island lights up as a gauge. Ring, Vibrate or Silent in one tap, without ever turning on Do Not Disturb.">L'îlot s'illumine comme une jauge. Général, Vibreur ou Silencieux d'une touche, sans jamais allumer « Ne pas déranger ».</p></div>
-        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="6" rx="3"/><path d="M12 3v3M12 18v3M3 12h0M21 12h0M8 4l1 2M16 4l-1 2"/></svg></div>
-          <h3 data-en="An island your size">Un îlot à ta taille</h3><p data-en="Small, medium or large, or the editor: drag, pinch, and exact values for position, width and height.">Petit, moyen ou grand, ou l'éditeur : glisser, pincer, et valeurs exactes pour la position, la largeur et la hauteur.</p></div>
-        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v6M9 21l3-6 3 6"/></svg></div>
-          <h3 data-en="Readable for everyone">Lisible pour tous</h3><p data-en="Large text that stays tidy, TalkBack descriptions, and a drag-and-drop layout for priorities and pages.">Le grand texte reste bien rangé, TalkBack décrit l'îlot, et le glisser-déposer classe les priorités et les pages.</p></div>
 
       </div>
     </div>
@@ -903,38 +883,6 @@ const en = () => document.documentElement.lang === 'en';
   l.addEventListener('click', () => set(true)); r.addEventListener('click', () => set(false));
 }
 
-// ton écran : plusieurs façons d'utiliser Halo, en vraies captures
-{
-  const scr = document.getElementById('pzs'), capE = document.getElementById('pzc'), pick = document.getElementById('pzpick');
-  const SC = [
-    { n: 'Mélomane', ne: 'Music lover', a: 'accueil', b: 'lecteur', d: 'La pochette tourne dans l\'îlot et les bords prennent ses couleurs. Une touche : l\'îlot devient le lecteur.', de: 'The cover spins in the island and the edges take on its colours. One tap: the island becomes the player.' },
-    { n: 'Organisé', ne: 'Organised', a: 'library', b: 'liste', d: 'L\'App Library range tes applis par catégorie. Ou une liste de A à Z, avec les suggestions du moment.', de: 'The App Library sorts your apps by category. Or a list from A to Z, with suggestions for the moment.' },
-    { n: 'Sur le bord', ne: 'From the edge', a: 'favoris', b: 'favoris-tiroir', d: 'Tes favoris glissent depuis le bord. Une touche de plus, et toutes tes applis sont là.', de: 'Your favourites slide in from the edge. One more tap and all your apps are there.' },
-    { n: 'Volume dans la pilule', ne: 'Volume in the pill', a: 'pilule', d: 'Aux boutons de volume, le niveau fait le tour de l\'îlot, sans rien cacher.', de: 'With the volume buttons, the level runs around the island, hiding nothing.' },
-    { n: 'Volume sur le côté', ne: 'Volume on the side', a: 'volume-cote', d: 'Ou une barre de volume sur le côté, avec Général, Vibreur et Silencieux.', de: 'Or a volume bar on the side, with Ring, Vibrate and Silent.' },
-    { n: 'Réglé au pixel', ne: 'Set to the pixel', a: 'reglages', d: 'Position, taille, halo, style de l\'îlot : tout se règle, avec un aperçu en direct.', de: 'Island position, size, glow, style: everything can be set, with a live preview.' }
-  ];
-  const alt = s => (en() ? 'Halo: ' + s.ne : 'Halo : ' + s.n);
-  scr.innerHTML = '<img class="pza" alt="" width="600" height="1339" loading="lazy"><img class="pzb" alt="" width="600" height="1339" loading="lazy">';
-  const A = scr.children[0], B = scr.children[1];
-  pick.innerHTML = SC.map((s, i) => '<button type="button" role="tab" id="pzb' + i + '"></button>').join('');
-  const btns = [...pick.children];
-  let cur = 0, auto = true, tm = [];
-  const draw = i => {
-    cur = i; const s = SC[i]; tm.forEach(clearTimeout); tm = [];
-    scr.classList.remove('open');
-    A.src = 'img/' + s.a + '.webp'; A.alt = alt(s);
-    B.style.display = s.b ? '' : 'none'; if (s.b) B.src = 'img/' + s.b + '.webp';
-    capE.innerHTML = '<b>' + (en() ? s.ne : s.n) + '</b>' + (en() ? s.de : s.d);
-    btns.forEach((b, k) => { b.textContent = en() ? SC[k].ne : SC[k].n; b.setAttribute('aria-selected', k === i); });
-    const loop = () => { if (s.b) { tm.push(setTimeout(() => scr.classList.add('open'), 1800)); tm.push(setTimeout(() => scr.classList.remove('open'), 5000)); } tm.push(setTimeout(() => auto ? draw((cur + 1) % SC.length) : loop(), 6200)); };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { if (s.b) scr.classList.add('open'); } else loop();
-  };
-  btns.forEach((b, i) => b.addEventListener('click', () => { auto = false; draw(i); }));
-  pick.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; auto = false; const n = (cur + (e.key === 'ArrowRight' ? 1 : SC.length - 1)) % SC.length; draw(n); btns[n].focus(); });
-  document.addEventListener('halolang', () => draw(cur));
-  draw(0);
-}
 
 </script>
 </body>
