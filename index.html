@@ -54,6 +54,15 @@
   .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 48px rgba(196,168,255,.35); }
   .cta svg { width: 20px; height: 20px; }
   .meta { color: var(--faint); font-size: 13px; margin-top: 14px; }
+  /* visiteurs venus d'IndieAppCircle (lien ?utm_source=indieappcircle) : rejoindre le test fermé sur Google Play */
+  .test { display: none; max-width: 520px; margin-top: 4px; padding: 22px; border-radius: 24px; background: var(--glass); border: 1px solid var(--line); }
+  body.tester .test { display: block; } body.tester .hero .dl, body.tester #ver { display: none; }
+  .test h3 { font-size: 19px; margin-bottom: 6px; } .test > p { color: var(--dim); font-size: 15px; margin-bottom: 16px; }
+  .test ol { list-style: none; padding: 0; margin: 0 0 4px; display: grid; gap: 14px; counter-reset: st; }
+  .test li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; counter-increment: st; }
+  .test li:before { content: counter(st); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #1A1230; font-weight: 700; font-size: 14px; }
+  .test li p { color: var(--faint); font-size: 14px; margin-top: 8px; }
+  .test .cta, .test .cta2 { margin-top: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
   .chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); font-size: 13px; background: rgba(255,255,255,.03); }
 
@@ -559,6 +568,16 @@
           <span data-en="Download the APK">Télécharger l'APK</span>
         </a>
         <div class="meta" id="ver" data-en="Android 10 or later · APK file">Android 10 ou plus · fichier APK</div>
+        <div class="test" id="test">
+          <h3 data-en="Welcome, tester!">Bienvenue, testeur !</h3>
+          <p data-en="Halo is in closed testing on Google Play. Two steps and you're in:">Halo est en test fermé sur Google Play. Deux étapes et tu es dedans :</p>
+          <ol>
+            <li><div><a class="cta" href="https://groups.google.com/g/halo-launcher-closed-test" target="_blank" rel="noopener"><span data-en="Join the Google group">Rejoindre le groupe Google</span></a>
+              <p data-en="With the Google account you use on your phone.">Avec le compte Google de ton téléphone.</p></div></li>
+            <li><div><a class="cta2" href="https://play.google.com/apps/testing/com.cyberdeck.halo" target="_blank" rel="noopener"><span data-en="Become a tester on Google Play">Devenir testeur sur Google Play</span></a>
+              <p data-en="Then install Halo from the Play Store. Thanks for your help!">Puis installe Halo depuis le Play Store. Merci pour ton aide !</p></div></li>
+          </ol>
+        </div>
         <div class="chips"><span class="chip" data-en="Free">Gratuit</span><span class="chip" data-en="No ads">Sans publicité</span><span class="chip">Français · English</span><span class="chip" data-en="In-app updates">Mises à jour dans l'appli</span><span class="chip new" data-en="Dynamic island">Îlot dynamique</span></div>
       </div>
 
@@ -807,6 +826,13 @@ const getRels = async () => { const out = []; let ok = false; for (const repo of
     if (lite) setVer('lver', lite.tag_name.slice(9), 'Android 5 ou plus · fichier APK', 'Android 5 or later · APK file');
   } catch (e) {}
 })();
+// testeurs venus d'IndieAppCircle : bloc « test fermé » à la place du téléchargement de l'APK (gardé pour la visite)
+{
+  const q = new URLSearchParams(location.search);
+  let t = /indieappcircle/i.test(q.get('utm_source') || '') || q.get('utm_campaign') === 'closed_test';
+  try { if (t) sessionStorage.setItem('halo-tester', '1'); else t = sessionStorage.getItem('halo-tester') === '1'; } catch (e) {}
+  if (t) document.body.classList.add('tester');
+}
 // langue : français ou anglais (choix gardé sur cet appareil ; sinon celle du navigateur)
 const en = () => document.documentElement.lang === 'en';
 {
