@@ -331,6 +331,11 @@
   .feats.four { grid-template-columns: repeat(4, minmax(0,1fr)); }
   @media (max-width: 900px) { .feats.four { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; } }
   @media (max-width: 560px) { .feats, .feats.four { gap: 10px; grid-template-columns: minmax(0,1fr); } .feats .feat { padding: 16px 18px; display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; align-items: center; } .feats .feat .ico { width: 32px; height: 32px; margin: 0; border-radius: 10px; } .feats .feat .ico svg { width: 18px; height: 18px; } .feats .feat h3 { margin: 0; } .feats .feat p { grid-column: 1 / -1; margin-top: 8px; font-size: 14px; } }
+  /* diaporamas de vraies captures (bulle, centre de contrôle) */
+  .slides { position: relative; }
+  .slides .shot + .shot { position: absolute; inset: 0; }
+  .slides .shot { opacity: 0; transition: opacity .7s ease; }
+  .slides .shot.on { opacity: 1; }
   /* barre latérale : vraies captures de Halo, la barre glisse depuis le bord */
   .sreal { position: relative; width: 100%; aspect-ratio: 896 / 2000; }
   .sreal img { position: absolute; display: block; height: auto; }
@@ -574,13 +579,48 @@
         <div class="pick reveal" id="pick" role="tablist" aria-label="États de l'îlot"></div>
         <ul class="pts reveal" style="margin-top:22px">
           <li data-en="Never over your status bar icons, nor over Android 16 and 17 chips.">Jamais par-dessus les icônes de la barre d'état, ni les puces d'Android 16 et 17.</li>
-          <li data-en="Several cards in the bubble: player, favourite contacts, shortcuts, weather and appointments.">Plusieurs cartes dans la bulle : lecteur, contacts favoris, raccourcis, météo et rendez-vous.</li>
           <li data-en="Two activities at once: a bubble each, or grouped.">Deux activités à la fois : une bulle chacune, ou regroupées.</li>
         </ul>
       </div>
       <div class="show reveal">
         <div class="ptop"><div class="di" id="di"></div><div class="drop" id="drop"></div><div class="b2" id="b2"></div><div class="ptop-sb"><span>14:32</span><span class="bt"><i></i></span></div></div>
         <p class="cap" id="cap"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="bulle">
+    <div class="wrap spot rev">
+      <div>
+        <h2 class="reveal" data-en="The bubble, &lt;b&gt;card after card.&lt;/b&gt;">La bulle, <b>carte après carte.</b></h2>
+        <p class="sub reveal" data-en="Tap the island: the bubble opens. Swipe up or down to go from one card to the next.">Touche l'îlot : la bulle s'ouvre. Glisse vers le haut ou le bas pour passer d'une carte à l'autre.</p>
+        <ul class="pts reveal">
+          <li data-en="Your favourite apps, at your fingertips.">Tes applis favorites, à portée de doigt.</li>
+          <li data-en="Flashlight, Do Not Disturb, timers, Wi-Fi, sound and brightness.">Lampe, Ne pas déranger, minuteurs, Wi-Fi, son et luminosité.</li>
+          <li data-en="Today's agenda and the weather for the next hours.">Ton agenda du jour et la météo des prochaines heures.</li>
+          <li data-en="The music player, with the cover.">Le lecteur de musique, avec la pochette.</li>
+        </ul>
+      </div>
+      <div class="show reveal">
+        <div class="phone sp"><div class="scr slides" data-ms="2600"><img class="shot on" src="img/bulle-applis.webp" alt="La bulle de l'îlot : applis favorites" data-en-alt="Island bubble: favourite apps" width="600" height="1339" loading="lazy"><img class="shot" src="img/bulle-controles.webp" alt="La bulle de l'îlot : contrôles rapides" data-en-alt="Island bubble: quick controls" width="600" height="1339" loading="lazy"><img class="shot" src="img/bulle-agenda.webp" alt="La bulle de l'îlot : agenda et météo" data-en-alt="Island bubble: agenda and weather" width="600" height="1339" loading="lazy"><img class="shot" src="img/bulle-lecteur.webp" alt="La bulle de l'îlot : lecteur de musique" data-en-alt="Island bubble: music player" width="600" height="1339" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reglages">
+    <div class="wrap spot">
+      <div>
+        <h2 class="reveal" data-en="The island, &lt;b&gt;set your way.&lt;/b&gt;">L'îlot, <b>réglé à ton goût.</b></h2>
+        <p class="sub reveal" data-en="Position, size, glow, style, how the bubble opens: everything can be set, with a preview that changes live.">Position, taille, halo, style, ouverture de la bulle : tout se règle, avec un aperçu qui change en direct.</p>
+        <ul class="pts reveal">
+          <li data-en="On the left, on the camera or on the right.">À gauche, sur la caméra ou à droite.</li>
+          <li data-en="Small, medium or large.">Petit, moyen ou grand.</li>
+          <li data-en="A bright or soft glow, or none at all.">Un halo vif, doux, ou pas de halo du tout.</li>
+          <li data-en="The bubble opens under the island, or in its place.">La bulle s'ouvre sous l'îlot, ou à sa place.</li>
+        </ul>
+      </div>
+      <div class="show reveal">
+        <div class="phone sp"><div class="scr"><img class="shot" src="img/reglages.webp" alt="Les réglages de l'îlot dynamique, avec l'aperçu" data-en-alt="Dynamic island settings, with the preview" width="600" height="1339" loading="lazy"></div></div>
       </div>
     </div>
   </section>
@@ -629,6 +669,41 @@
   </section>
 
 
+  <section class="block" id="controle">
+    <div class="wrap spot rev">
+      <div>
+        <h2 class="reveal" data-en="The control centre, &lt;b&gt;your way.&lt;/b&gt;">Le centre de contrôle, <b>à ta façon.</b></h2>
+        <p class="sub reveal" data-en="Connections, music, brightness, volume, flashlight: everything in one place. A long press, and you rearrange it all.">Connexions, musique, luminosité, volume, lampe torche : tout est au même endroit. Un appui long, et tu réorganises tout.</p>
+        <ul class="pts reveal">
+          <li data-en="Every tile can be moved, large or small.">Chaque tuile se déplace, en grand ou en petit.</li>
+          <li data-en="Your own shortcuts with the + button.">Tes propres raccourcis avec le bouton +.</li>
+          <li data-en="Your notifications one tap away.">Tes notifications à une touche.</li>
+        </ul>
+        <p class="small reveal" data-en="Two layouts of the same control centre.">Deux dispositions du même centre de contrôle.</p>
+      </div>
+      <div class="show reveal">
+        <div class="phone sp"><div class="scr slides" data-ms="3200"><img class="shot on" src="img/controle-1.webp" alt="Le centre de contrôle de Halo" data-en-alt="Halo control centre" width="600" height="1339" loading="lazy"><img class="shot" src="img/controle-2.webp" alt="Le centre de contrôle de Halo, autre disposition" data-en-alt="Halo control centre, another layout" width="600" height="1339" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="meteo">
+    <div class="wrap spot">
+      <div>
+        <h2 class="reveal" data-en="The weather, &lt;b&gt;home-made.&lt;/b&gt;">La météo, <b>faite maison.</b></h2>
+        <p class="sub reveal" data-en="A complete weather app, made for Halo: hour by hour, the next 7 days, and a tip when rain is coming.">Une appli météo complète, créée pour Halo : l'heure par heure, les 7 prochains jours, et un conseil quand la pluie arrive.</p>
+        <ul class="pts reveal">
+          <li data-en="A line under the date on the home screen: “Raincoat advised: showers around 7 am”.">Une phrase sous la date de l'accueil : « Ciré conseillé : averses vers 07h ».</li>
+          <li data-en="The next hours as a curve, with the chance of rain.">Les prochaines heures en courbe, avec le risque de pluie.</li>
+          <li data-en="The 7 days, with lows and highs.">Les 7 jours, avec les minimales et les maximales.</li>
+        </ul>
+      </div>
+      <div class="show reveal">
+        <div class="phone sp"><div class="scr slides" data-ms="0"><img class="shot on" src="img/meteo.webp" alt="L'appli météo de Halo" data-en-alt="Halo weather app" width="600" height="1339" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="perso">
     <div class="wrap">
       <span class="tag reveal" data-en="Its strong point">Son point fort</span>
@@ -647,31 +722,13 @@
     </div>
   </section>
 
-  <section class="block" id="reglages">
-    <div class="wrap spot">
-      <div>
-        <h2 class="reveal" data-en="The island, &lt;b&gt;set your way.&lt;/b&gt;">L'îlot, <b>réglé à ton goût.</b></h2>
-        <p class="sub reveal" data-en="Position, size, glow, style, how the bubble opens: everything can be set, with a preview that changes live.">Position, taille, halo, style, ouverture de la bulle : tout se règle, avec un aperçu qui change en direct.</p>
-        <ul class="pts reveal">
-          <li data-en="On the left, on the camera or on the right.">À gauche, sur la caméra ou à droite.</li>
-          <li data-en="Small, medium or large.">Petit, moyen ou grand.</li>
-          <li data-en="A bright or soft glow, or none at all.">Un halo vif, doux, ou pas de halo du tout.</li>
-          <li data-en="The bubble opens under the island, or in its place.">La bulle s'ouvre sous l'îlot, ou à sa place.</li>
-        </ul>
-      </div>
-      <div class="show reveal">
-        <div class="phone sp"><div class="scr"><img class="shot" src="img/reglages.webp" alt="Les réglages de l'îlot dynamique, avec l'aperçu" data-en-alt="Dynamic island settings, with the preview" width="600" height="1339" loading="lazy"></div></div>
-      </div>
-    </div>
-  </section>
-
   <section class="block" id="fonctions">
     <div class="wrap">
       <h2 class="reveal" data-en="Everything you need, &lt;b&gt;nothing more.&lt;/b&gt;">Tout ce qu'il faut, <b>rien de plus.</b></h2>
       <p class="sub reveal" data-en="Every feature is there when you need it, and steps aside the rest of the time.">Chaque fonction est là quand tu en as besoin, et s'efface le reste du temps.</p>
       <div class="feats">
-        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
-          <h3 data-en="Control centre">Centre de contrôle</h3><p data-en="Connections, music, brightness, volume, flashlight, arranged freely, with your own shortcuts.">Connexions, musique, luminosité, volume, lampe torche, à organiser librement, avec tes propres raccourcis.</p></div>
+        <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v6M9 21l3-6 3 6"/></svg></div>
+          <h3 data-en="Readable for everyone">Lisible pour tous</h3><p data-en="Large text stays tidy, and TalkBack describes the island and its cards.">Le grand texte reste bien rangé, et TalkBack décrit l'îlot et ses cartes.</p></div>
         <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
           <h3 data-en="Search that acts">Recherche qui agit</h3><p data-en="Apps, contacts, files and maths. Type “timer 10 min” or “flash”: done.">Applis, contacts, fichiers et calculs. Tape « minuteur 10 min » ou « lampe » : c'est fait.</p></div>
         <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
@@ -876,6 +933,13 @@ const en = () => document.documentElement.lang === 'en';
   document.addEventListener('halolang', () => show(cur));
   setInterval(() => { if (auto && !(S[cur].pages && pgI < 3)) show((cur + 1) % S.length); }, 3400);
 }
+// diaporamas de vraies captures
+document.querySelectorAll('.slides').forEach(s => {
+  const im = [...s.querySelectorAll('.shot')], ms = +s.dataset.ms;
+  if (im.length < 2 || !ms || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let k = 0; setInterval(() => { im[k].classList.remove('on'); k = (k + 1) % im.length; im[k].classList.add('on'); }, ms);
+});
+
 // barre latérale : bord gauche ou droit
 {
   const side = document.getElementById('side'), l = document.getElementById('sl'), r = document.getElementById('sr');
